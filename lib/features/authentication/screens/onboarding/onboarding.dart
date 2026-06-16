@@ -1,0 +1,61 @@
+import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+import 'package:grid_produt_page/features/authentication/controllers/onboarding_controller.dart';
+import 'package:grid_produt_page/features/authentication/screens/onboarding/widgets/onboardind_dot_navigation.dart';
+import 'package:grid_produt_page/features/authentication/screens/onboarding/widgets/onboarding_page.dart';
+import 'package:grid_produt_page/features/authentication/screens/onboarding/widgets/onboarding_skip.dart';
+import 'package:grid_produt_page/features/authentication/screens/onboarding/widgets/onboardingnextbutton.dart';
+import 'package:grid_produt_page/utils/contants/image_strings.dart';
+import 'package:grid_produt_page/utils/contants/text_strings.dart';
+
+
+class OnBoardingScreen extends StatelessWidget {
+  const OnBoardingScreen({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final controller =Get.put(OnBoardingController());
+    return Scaffold(
+      body: Stack(
+        children: [
+          /// Horizontal Scrollable Page
+          PageView(
+            controller: controller.pageController,
+            onPageChanged: controller.updatePageIndicator,
+            children:[
+              OnBoardingPage(
+                image: TImages.onBoardingImage1,
+                title: TTexts.onBoardingTitle1,
+                subTitle: TTexts.onBoardingSubTitle1,
+              ),
+              OnBoardingPage(
+                image: TImages.onBoardingImage2,
+                title: TTexts.onBoardingTitle2,
+                subTitle: TTexts.onBoardingSubTitle2,
+              ),
+              OnBoardingPage(
+                image: TImages.onBoardingImage3,
+                title: TTexts.onBoardingTitle3,
+                subTitle: TTexts.onBoardingSubTitle3,
+              ),
+            ],
+          ),
+          
+          ///skip Button
+          OnBoardingSkip(),
+
+          /// Dot Navigation SmoothPageIndicator
+          OnboardingDotNavigation(),
+
+          ///circular button
+          OnBoardingNextButton(),
+          ///
+        ],
+      ),
+    );
+  }
+}
+
+
+
+
